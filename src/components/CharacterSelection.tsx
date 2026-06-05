@@ -79,10 +79,10 @@ export const SelectionTarget: React.FC<{ onDrop: (id: string) => void }> = ({ on
       }`}
     >
       <p className="font-display text-2xl text-black/40 text-center px-8">
-        ПЕРЕТАЩИТЕ ГЕРОЯ СЮДА
+        DRAG YOUR HERO HERE
       </p>
       <p className="font-serif text-sm text-black/30 mt-2">
-        или просто нажмите на портрет слева
+        or simply click on the portrait on the left
       </p>
     </div>
   );

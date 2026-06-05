@@ -36,9 +36,9 @@ export const CharacterCustomization: React.FC<CharacterCustomizationProps> = ({
   };
 
   const difficultyOptions = [
-    { id: Difficulty.Easy, icon: ShieldCheck, label: "Легкий", color: "text-green-500", active: "bg-green-900/40 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.2)]" },
-    { id: Difficulty.Medium, icon: Shield, label: "Средний", color: "text-yellow-500", active: "bg-yellow-900/40 border-yellow-500 shadow-[0_0_15px_rgba(234,179,8,0.2)]" },
-    { id: Difficulty.Hard, icon: ShieldAlert, label: "Высокий", color: "text-red-500", active: "bg-red-900/40 border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.2)]" }
+    { id: Difficulty.Easy, icon: ShieldCheck, label: "Easy", color: "text-green-500", active: "bg-green-900/40 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.2)]" },
+    { id: Difficulty.Medium, icon: Shield, label: "Medium", color: "text-yellow-500", active: "bg-yellow-900/40 border-yellow-500 shadow-[0_0_15px_rgba(234,179,8,0.2)]" },
+    { id: Difficulty.Hard, icon: ShieldAlert, label: "Hard", color: "text-red-500", active: "bg-red-900/40 border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.2)]" }
   ];
 
   const getImagePath = (path: string | undefined) => {
@@ -56,7 +56,7 @@ export const CharacterCustomization: React.FC<CharacterCustomizationProps> = ({
         animate={{ opacity: 1, y: 0 }}
         className="font-display text-4xl text-amber-500 mb-8 tracking-widest"
       >
-        НАСТРОЙКА ПУТЕШЕСТВИЯ
+        JOURNEY SETUP
       </motion.h1>
 
       {/* Difficulty Section */}
@@ -65,7 +65,7 @@ export const CharacterCustomization: React.FC<CharacterCustomizationProps> = ({
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-4xl bg-[#2a2a2a] border-2 border-amber-900/30 rounded-lg p-6 mb-12 shadow-2xl"
       >
-        <h2 className="font-display text-xl text-amber-200 mb-6 text-center uppercase tracking-wider">Уровень сложности</h2>
+        <h2 className="font-display text-xl text-amber-200 mb-6 text-center uppercase tracking-wider">Difficulty Level</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {difficultyOptions.map((opt) => (
             <button
@@ -84,7 +84,7 @@ export const CharacterCustomization: React.FC<CharacterCustomizationProps> = ({
         </div>
       </motion.div>
 
-      <h2 className="font-display text-xl text-amber-200 mb-6 uppercase tracking-wider">Ваши герои</h2>
+      <h2 className="font-display text-xl text-amber-200 mb-6 uppercase tracking-wider">Your Heroes</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full max-w-6xl">
         {localCharacters.map((char) => (
           <motion.div
@@ -110,7 +110,7 @@ export const CharacterCustomization: React.FC<CharacterCustomizationProps> = ({
                 value={char.name}
                 onChange={(e) => updateCharacter(char.id, { name: e.target.value })}
                 className="bg-black/40 border border-amber-900/30 rounded px-2 py-1 font-serif text-base text-amber-100 focus:outline-none focus:border-amber-500 transition-colors"
-                placeholder="Имя персонажа"
+                placeholder="Character Name"
               />
 
               <div className="flex gap-2">
@@ -123,18 +123,18 @@ export const CharacterCustomization: React.FC<CharacterCustomizationProps> = ({
                   }`}
                 >
                   <User size={14} />
-                  М
+                  M
                 </button>
                 <button
                   onClick={() => updateCharacter(char.id, { gender: Gender.Female })}
                   className={`flex-1 flex items-center justify-center gap-1 py-1 rounded border text-sm transition-all ${
-                    char.gender === Gender.Female 
-                      ? 'bg-amber-700 border-amber-500 text-white' 
+                    char.gender === Gender.Female
+                      ? 'bg-amber-700 border-amber-500 text-white'
                       : 'bg-black/20 border-amber-900/30 text-amber-700 hover:border-amber-700'
                   }`}
                 >
                   <UserRound size={14} />
-                  Ж
+                  F
                 </button>
               </div>
             </div>
@@ -151,7 +151,7 @@ export const CharacterCustomization: React.FC<CharacterCustomizationProps> = ({
         className="mt-16 px-12 py-4 bg-amber-700 hover:bg-amber-600 text-white font-display text-2xl rounded-full shadow-lg flex items-center gap-3 transition-all"
       >
         <Check size={28} />
-        НАЧАТЬ ПУТЕШЕСТВИЕ
+        BEGIN THE JOURNEY
       </motion.button>
     </div>
   );

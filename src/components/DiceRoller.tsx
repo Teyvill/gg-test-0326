@@ -36,7 +36,7 @@ export const DiceRoller: React.FC<DiceRollerProps> = ({ onComplete, threshold = 
   return (
     <div className="flex flex-col items-center justify-center gap-12 py-12">
       <h2 className="font-display text-3xl text-black/80 text-center">
-        БРОСИТЬ ЖРЕБИЙ
+        ROLL THE DICE
       </h2>
 
       <div className="relative w-48 h-48 flex items-center justify-center">
@@ -84,7 +84,7 @@ export const DiceRoller: React.FC<DiceRollerProps> = ({ onComplete, threshold = 
             animate={{ opacity: 1, y: 0 }}
             className={`font-display text-4xl uppercase tracking-widest ${result >= threshold ? 'text-green-800' : 'text-red-800'}`}
           >
-            {result >= threshold ? 'Успех!' : 'Провал!'}
+            {result >= threshold ? 'Success!' : 'Failure!'}
           </motion.div>
         )}
       </div>
@@ -94,7 +94,7 @@ export const DiceRoller: React.FC<DiceRollerProps> = ({ onComplete, threshold = 
           onClick={rollDice}
           className="px-8 py-3 bg-black text-white font-display text-xl rounded hover:bg-black/80 transition-colors"
         >
-          Бросить кубик
+          Roll the Dice
         </button>
       )}
     </div>

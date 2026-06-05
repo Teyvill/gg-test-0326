@@ -20,7 +20,7 @@ export const BookLayout: React.FC<BookLayoutProps> = ({
   onBack,
   showNext = true,
   showBack = false,
-  nextLabel = "Далее"
+  nextLabel = "Next"
 }) => {
   return (
     <div className="min-h-screen w-full flex items-center justify-center p-4 md:p-8">
@@ -50,7 +50,7 @@ export const BookLayout: React.FC<BookLayoutProps> = ({
               className="absolute bottom-8 left-8 flex items-center gap-2 font-display text-black/60 hover:text-black transition-colors"
             >
               <ChevronLeft size={20} />
-              Назад
+              Back
             </button>
           )}
         </div>

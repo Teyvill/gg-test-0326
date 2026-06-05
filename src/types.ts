@@ -1,14 +1,14 @@
 
 export enum Trait {
-  Coward = "Трусость",
-  Brave = "Смелость",
-  Charismatic = "Харизматичность",
-  Infamous = "Одиозность"
+  Coward = "Cowardice",
+  Brave = "Bravery",
+  Charismatic = "Charisma",
+  Infamous = "Infamy"
 }
 
 export enum Gender {
-  Male = "Мужской",
-  Female = "Женский"
+  Male = "Male",
+  Female = "Female"
 }
 
 export interface Character {
@@ -22,9 +22,9 @@ export interface Character {
 }
 
 export enum Difficulty {
-  Easy = "Легкий",
-  Medium = "Средний",
-  Hard = "Высокий"
+  Easy = "Easy",
+  Medium = "Medium",
+  Hard = "Hard"
 }
 
 export interface GameState {
@@ -61,8 +61,8 @@ export const INITIAL_CHARACTERS: Character[] = [
   {
     id: "coward",
     trait: Trait.Coward,
-    name: "Вальдемар",
-    race: "Эльф",
+    name: "Waldemar",
+    race: "Elf",
     gender: Gender.Male,
     portrait: "/images/cow_m.png",
     isAvailable: true
@@ -70,8 +70,8 @@ export const INITIAL_CHARACTERS: Character[] = [
   {
     id: "brave",
     trait: Trait.Brave,
-    name: "Троггви",
-    race: "Гном",
+    name: "Troggvi",
+    race: "Gnome",
     gender: Gender.Male,
     portrait: "/images/bra_m.png",
     isAvailable: true
@@ -79,8 +79,8 @@ export const INITIAL_CHARACTERS: Character[] = [
   {
     id: "charismatic",
     trait: Trait.Charismatic,
-    name: "Феофан",
-    race: "Человек",
+    name: "Theophane",
+    race: "Human",
     gender: Gender.Male,
     portrait: "/images/ch_m.png",
     isAvailable: true
@@ -88,8 +88,8 @@ export const INITIAL_CHARACTERS: Character[] = [
   {
     id: "infamous",
     trait: Trait.Infamous,
-    name: "Кир",
-    race: "Человек",
+    name: "Kir",
+    race: "Human",
     gender: Gender.Male,
     portrait: "/images/inf_m.png",
     isAvailable: true
@@ -98,19 +98,19 @@ export const INITIAL_CHARACTERS: Character[] = [
 
 export const GENDER_DEFAULTS: Record<Trait, Record<Gender, { name: string; genitiveName: string; accusativeName: string; portrait: string }>> = {
   [Trait.Coward]: {
-    [Gender.Male]: { name: "Вальдемар", genitiveName: "Вальдемара", accusativeName: "Вальдемара", portrait: "/images/cow_m.png" },
-    [Gender.Female]: { name: "Флоримель", genitiveName: "Флоримель", accusativeName: "Флоримель", portrait: "/images/cow_f.png" }
+    [Gender.Male]: { name: "Waldemar", genitiveName: "Waldemar", accusativeName: "Waldemar", portrait: "/images/cow_m.png" },
+    [Gender.Female]: { name: "Florimel", genitiveName: "Florimel", accusativeName: "Florimel", portrait: "/images/cow_f.png" }
   },
   [Trait.Brave]: {
-    [Gender.Male]: { name: "Троггви", genitiveName: "Троггви", accusativeName: "Троггви", portrait: "/images/bra_m.png" },
-    [Gender.Female]: { name: "Фрейя", genitiveName: "Фрейи", accusativeName: "Фрейю", portrait: "/images/bra_f.png" }
+    [Gender.Male]: { name: "Troggvi", genitiveName: "Troggvi", accusativeName: "Troggvi", portrait: "/images/bra_m.png" },
+    [Gender.Female]: { name: "Freya", genitiveName: "Freya", accusativeName: "Freya", portrait: "/images/bra_f.png" }
   },
   [Trait.Charismatic]: {
-    [Gender.Male]: { name: "Феофан", genitiveName: "Феофана", accusativeName: "Феофана", portrait: "/images/ch_m.png" },
-    [Gender.Female]: { name: "Анна", genitiveName: "Анны", accusativeName: "Анну", portrait: "/images/ch_f.png" }
+    [Gender.Male]: { name: "Theophane", genitiveName: "Theophane", accusativeName: "Theophane", portrait: "/images/ch_m.png" },
+    [Gender.Female]: { name: "Anna", genitiveName: "Anna", accusativeName: "Anna", portrait: "/images/ch_f.png" }
   },
   [Trait.Infamous]: {
-    [Gender.Male]: { name: "Кир", genitiveName: "Кира", accusativeName: "Кира", portrait: "/images/inf_m.png" },
-    [Gender.Female]: { name: "Аиса", genitiveName: "Аисы", accusativeName: "Аису", portrait: "/images/inf_f.png" }
+    [Gender.Male]: { name: "Kir", genitiveName: "Kir", accusativeName: "Kir", portrait: "/images/inf_m.png" },
+    [Gender.Female]: { name: "Aisa", genitiveName: "Aisa", accusativeName: "Aisa", portrait: "/images/inf_f.png" }
   }
 };

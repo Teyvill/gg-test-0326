@@ -21,80 +21,7 @@ import { DiceRoller } from './components/DiceRoller';
 import { CharacterSelection, SelectionTarget } from './components/CharacterSelection';
 import { motion } from 'motion/react';
 
-const GENDER_MAP: Record<string, string> = {
-  "был": "была",
-  "пленен": "пленена",
-  "вынужден": "вынуждена",
-  "оказался": "оказалась",
-  "решил": "решила",
-  "пошел": "пошла",
-  "увидел": "увидела",
-  "принял": "приняла",
-  "слыхал": "слыхала",
-  "наблюдал": "наблюдала",
-  "запоминал": "запоминала",
-  "подбирался": "подбиралась",
-  "проскальзывал": "проскальзывала",
-  "подскальзывался": "подскальзывалась",
-  "спускался": "спускалась",
-  "шел": "шла",
-  "дождался": "дождалась",
-  "бросился": "бросилась",
-  "успел": "успела",
-  "сжимал": "сжимала",
-  "добрался": "добралась",
-  "атаковал": "атаковала",
-  "велел": "велела",
-  "остался": "осталась",
-  "вышел": "вышла",
-  "размахивал": "размахивала",
-  "говорил": "говорила",
-  "заявлял": "заявляла",
-  "поддерживал": "поддерживала",
-  "кивал": "кивала",
-  "поддакивал": "поддакивала",
-  "следовал": "следовала",
-  "замечал": "замечала",
-  "готовил": "готовила",
-  "выливал": "выливала",
-  "скрывался": "скрывалась",
-  "чувствовал": "чувствовала",
-  "обернулся": "обернулась",
-  "видел": "видела",
-  "тянулся": "тянулась",
-  "ударил его": "ударила ее",
-  "его": "ее",
-  "него": "нее",
-  "ему": "ей",
-  "им": "ей",
-  "самому себе": "самой себе",
-  "пленник": "пленница",
-  "чужак": "чужачка",
-  "герой": "героиня",
-  "плененный": "плененная",
-  "загнанная добыча": "загнанная добыча", // stays same
-  "оглушен": "оглушена",
-  "выбитым": "выбитой",
-  "связанного": "связанную",
-  "проводника": "проводницу",
-  "тюремщиков": "тюремщиц",
-  "лишившись": "лишившись",
-  "взбирается": "взбирается",
-  "хватает": "хватает",
-  "удерживает": "удерживает",
-  "поворачивается": "поворачивается",
-  "заносит": "заносит",
-  "спрыгивает": "спрыгивает",
-  "отбиваться": "отбиваться",
-  "отступать": "отступать",
-  "покидает": "покидает",
-  "уставшей": "уставшей",
-  "измотанной": "измотанной",
-  "разозлившись": "разозлившись",
-  "изгоняет": "изгоняет",
-  "потеряв": "потеряв",
-  "одного соратника": "одну соратницу"
-};
+const GENDER_MAP: Record<string, string> = {};
 
 export default function App() {
   const [state, setState] = useState<GameState>({
@@ -301,7 +228,7 @@ export default function App() {
       case GameStep.Encounter1Result:
         if (!currentCharacter) return null;
         return {
-          title: state.encounter1Success ? "Успех" : "Провал",
+          title: state.encounter1Success ? "Success" : "Failure",
           text: state.encounter1Success 
             ? SCENARIO.encounter1[currentCharacter.trait].success 
             : SCENARIO.encounter1[currentCharacter.trait].failure,
@@ -319,7 +246,7 @@ export default function App() {
       case GameStep.Encounter2Result:
         if (!currentCharacter) return null;
         return {
-          title: state.encounter2Success ? "Успех" : "Провал",
+          title: state.encounter2Success ? "Success" : "Failure",
           text: state.encounter2Success 
             ? SCENARIO.encounter2[currentCharacter.trait].success 
             : SCENARIO.encounter2[currentCharacter.trait].failure,
@@ -327,15 +254,15 @@ export default function App() {
         };
       case GameStep.CompanionText:
         return {
-          title: "Судьба соратников",
+          title: "Companions' Fate",
           text: state.encounter2Success ? SCENARIO.companionSuccess : SCENARIO.companionFailure,
           image: SCENARIO.encounter1.image
         };
       case GameStep.Ending:
         const endingId = calculateEndingId();
-        const endingText = (SCENARIO.endings as any)[endingId] || "Концовка не найдена.";
+        const endingText = (SCENARIO.endings as any)[endingId] || "Ending not found.";
         return {
-          title: "Итог квеста",
+          title: "Quest Outcome",
           text: endingText,
           image: SCENARIO.endings.image
         };
@@ -448,7 +375,7 @@ export default function App() {
         }
         rightContent={
           <div className="flex flex-col items-center justify-center h-full">
-            <h3 className="font-display text-2xl text-black/60 mb-8">ВЫБЕРИТЕ ПЕРСОНАЖА:</h3>
+            <h3 className="font-display text-2xl text-black/60 mb-8">CHOOSE YOUR CHARACTER:</h3>
             <SelectionTarget onDrop={(id) => {
               const char = state.characters.find(c => c.id === id);
               if (char && char.isAvailable) handleCharacterSelect(char);
@@ -465,7 +392,7 @@ export default function App() {
         showNext={false}
         leftContent={
           <div className="flex flex-col items-center gap-6">
-            <h2 className="font-display text-3xl text-black/80 text-center uppercase">Испытание</h2>
+            <h2 className="font-display text-3xl text-black/80 text-center uppercase">The Trial</h2>
             <div className="w-64 aspect-[4/5] rounded-lg border-4 border-amber-900/20 overflow-hidden shadow-2xl">
               <img src={getImagePath(currentCharacter?.portrait)} alt={currentCharacter?.name} className="w-full h-full object-cover" />
             </div>
@@ -486,19 +413,19 @@ export default function App() {
           className="max-w-2xl parchment p-16 rounded-lg text-center shadow-2xl relative"
         >
           <div className="absolute inset-0 border-[24px] border-double border-black/5 pointer-events-none" />
-          <h1 className="font-display text-4xl text-black mb-8">КВЕСТ ЗАВЕРШЕН</h1>
+          <h1 className="font-display text-4xl text-black mb-8">QUEST COMPLETE</h1>
           <p className="font-serif text-2xl text-black/80 mb-12 italic">
-            Спасибо за прохождение квеста!
+            Thank you for playing the quest!
           </p>
           <div className="w-24 h-px bg-black/20 mx-auto mb-8" />
           <p className="font-display text-lg text-black/60 uppercase tracking-widest">
-            Андрей Беленький для Game Garden
+            Andrei Belenky for Game Garden
           </p>
-          <button 
+          <button
             onClick={() => window.location.reload()}
             className="mt-12 px-8 py-3 bg-amber-800 text-white font-display rounded hover:bg-amber-700 transition-colors"
           >
-            ИГРАТЬ СНОВА
+            PLAY AGAIN
           </button>
         </motion.div>
       </div>
@@ -511,7 +438,7 @@ export default function App() {
   return (
     <BookLayout
       onNext={handleNext}
-      nextLabel={state.step === GameStep.Ending && state.currentParagraphIndex === paragraphs.length - 1 ? "Завершить квест" : "Далее"}
+      nextLabel={state.step === GameStep.Ending && state.currentParagraphIndex === paragraphs.length - 1 ? "Complete the Quest" : "Next"}
       leftContent={
         <div className="w-full h-full flex flex-col items-center">
           <div className="w-full aspect-[4/5] rounded-lg overflow-hidden shadow-2xl border-4 border-amber-900/10 mb-4">
@@ -539,7 +466,7 @@ export default function App() {
             </motion.p>
           </div>
           <div className="mt-4 text-center font-serif text-sm text-black/40 italic">
-            Страница {state.currentParagraphIndex + 1} из {paragraphs.length}
+            Page {state.currentParagraphIndex + 1} of {paragraphs.length}
           </div>
         </div>
       }
